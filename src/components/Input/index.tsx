@@ -26,6 +26,7 @@ const Input: React.FC<IInputProps> = ({
   icon: Icon,
   error,
   type,
+  disabled,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -45,18 +46,27 @@ const Input: React.FC<IInputProps> = ({
 
   return (
     <Container>
-      <InputContent $isFocused={isFocused} $isError={!!error}>
+      <InputContent
+        $isFocused={isFocused}
+        $isError={!!error}
+        $isDisabled={!!disabled}
+      >
         {Icon !== undefined && <Icon size={20} />}
 
         <InputStyled
           {...rest}
           ref={innerRef}
-          type={type === 'password' && isPasswordVisible ? 'text' : type}
+          type={
+            type === 'password' && isPasswordVisible && !disabled
+              ? 'text'
+              : type
+          }
           onFocus={handleInputFocus}
           onBlur={handleInputBlur}
+          disabled={disabled}
         />
 
-        {type === 'password' && (
+        {type === 'password' && !disabled && (
           <ButtonEye type="button" onClick={handlePasswordVisible}>
             {isPasswordVisible ? <FiEye size={20} /> : <FiEyeOff size={20} />}
           </ButtonEye>

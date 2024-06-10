@@ -3,6 +3,7 @@ import styled, { css } from 'styled-components';
 interface IInputContentProps {
   $isFocused: boolean;
   $isError: boolean;
+  $isDisabled: boolean;
 }
 
 export const Container = styled.div`
@@ -35,6 +36,12 @@ export const InputContent = styled.div<IInputContentProps>`
     props.$isError &&
     css`
       border-color: ${({ theme }) => theme.colors.error};
+    `}
+
+    ${props =>
+    props.$isDisabled &&
+    css`
+      border-color: ${({ theme }) => theme.colors.background};
     `}
 `;
 
