@@ -83,6 +83,11 @@ const SignUp: React.FC = () => {
             error={formState.errors.password?.message}
             {...registerWithInnerRef('password', {
               required: 'Campo obrigatório.',
+              validate: (value: string) => {
+                if (value.length < 8) {
+                  return 'No mínimo 8 dígitos.';
+                }
+              },
             })}
           />
 
