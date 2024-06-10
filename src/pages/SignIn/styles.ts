@@ -34,7 +34,6 @@ export const Content = styled.div`
 
 export const Title = styled.h1`
   size: 30px;
-  text-align: center;
   color: ${({ theme }) => theme.colors.primary};
 `;
 
