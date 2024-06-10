@@ -12,5 +12,5 @@ export const Container = styled.div`
 export const Title = styled.h1`
   size: 30px;
   text-align: center;
-  color: #002859;
+  color: ${({ theme }) => theme.colors.primary};
 `;
