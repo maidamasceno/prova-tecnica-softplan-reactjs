@@ -1,6 +1,8 @@
 import React from 'react';
 import { FiPower, FiArrowLeft } from 'react-icons/fi';
 
+import { useAuth } from '../../hooks/auth';
+
 import {
   Container,
   Content,
@@ -15,10 +17,7 @@ interface IHeaderProps {
 }
 
 const Header: React.FC<IHeaderProps> = ({ secondary }) => {
-  const user = {
-    name: 'John Doe',
-    email: 'johndoe@example.com',
-  };
+  const { signOut, user } = useAuth();
 
   return (
     <Container>
@@ -35,7 +34,7 @@ const Header: React.FC<IHeaderProps> = ({ secondary }) => {
           </Back>
         )}
 
-        <LogoutButton type="button" onClick={() => null}>
+        <LogoutButton type="button" onClick={signOut}>
           <FiPower size={20} />
         </LogoutButton>
       </Content>

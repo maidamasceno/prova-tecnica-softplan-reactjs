@@ -1,18 +1,37 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 
+import { useAuth } from '../hooks/auth';
+
+import RoutesPublic from './RoutesPublic';
+import RoutesPrivate from './RoutesPrivate';
+
 import SignIn from '../pages/SignIn';
 import SignUp from '../pages/SignUp';
+
 import Home from '../pages/Home';
 import Profile from '../pages/Profile';
 
-const AppRoutes: React.FC = () => (
-  <Routes>
-    <Route path="/" element={<SignIn />} />
-    <Route path="/signup" element={<SignUp />} />
-    <Route path="/home" element={<Home />} />
-    <Route path="/profile" element={<Profile />} />
-  </Routes>
-);
+import NotFound from '../pages/NotFound';
+
+const AppRoutes: React.FC = () => {
+  const { user } = useAuth();
+
+  return (
+    <Routes>
+      <Route element={<RoutesPublic isSignin={!!user} />}>
+        <Route path="/" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+      </Route>
+
+      <Route element={<RoutesPrivate isSignin={!!user} />}>
+        <Route path="/home" element={<Home />} />
+        <Route path="/profile" element={<Profile />} />
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+};
 
 export default AppRoutes;

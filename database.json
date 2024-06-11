@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "e404",
+      "name": "Admin",
+      "email": "admin@example.com",
+      "password": "admin1234",
+      "role": "admin"
+    },
+    {
+      "id": "bb66",
+      "name": "User",
+      "email": "user@example.com",
+      "password": "user1234",
+      "role": "user"
+    }
+  ]
+}

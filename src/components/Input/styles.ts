@@ -41,7 +41,8 @@ export const InputContent = styled.div<IInputContentProps>`
     ${props =>
     props.$isDisabled &&
     css`
-      border-color: ${({ theme }) => theme.colors.background};
+      border-color: ${({ theme }) => theme.colors.gray};
+      color: ${({ theme }) => theme.colors.gray};
     `}
 `;
 

@@ -2,6 +2,10 @@ import React, { useCallback, useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { FiUser, FiMail, FiLock, FiEdit2 } from 'react-icons/fi';
 
+import api from '../../services/api';
+
+import { useAuth } from '../../hooks/auth';
+
 import Header from '../../components/Header';
 import Input from '../../components/Input';
 import Button from '../../components/Button';
@@ -9,6 +13,7 @@ import Button from '../../components/Button';
 import {
   Container,
   Title,
+  Role,
   Form,
   EditPasswordButton,
   CancelEditPasswordButton,
@@ -23,14 +28,15 @@ interface IFormData {
 
 const Profile: React.FC = () => {
   const [editPassword, setEditPassword] = useState(false);
+  const { user, updateUser } = useAuth();
 
   const { handleSubmit, register, formState, watch, reset } =
     useForm<IFormData>({
       mode: 'onChange',
       defaultValues: {
-        name: 'John Doe',
-        email: 'johndoe@example.com',
-        password: '12345678',
+        name: user.name,
+        email: user.email,
+        password: user.password,
         passwordConfirmation: '',
       },
     });
@@ -49,15 +55,25 @@ const Profile: React.FC = () => {
 
   const handleCancelEditPassword = useCallback(() => {
     setEditPassword(false);
-  }, []);
+    reset({
+      password: user.password,
+    });
+  }, [reset, user.password]);
 
   const handleSubmitForm: SubmitHandler<IFormData> = useCallback(
     async (data: IFormData) => {
-      console.log(data.password);
+      const userEdited = { ...user, password: data.password };
+
+      const response = await api.put(`/users/${user.id}`, userEdited);
+
+      updateUser(response.data);
+
       setEditPassword(false);
-      reset();
+      reset({
+        passwordConfirmation: '',
+      });
     },
-    [reset],
+    [reset, updateUser, user],
   );
 
   return (
@@ -65,6 +81,12 @@ const Profile: React.FC = () => {
       <Header secondary />
 
       <Title>Meu Perfil</Title>
+
+      <Role>
+        <span>
+          <strong>Role:</strong> {user.role.toUpperCase()}
+        </span>
+      </Role>
 
       <Form onSubmit={handleSubmit(handleSubmitForm)}>
         <Input
@@ -107,6 +129,13 @@ const Profile: React.FC = () => {
             {...registerWithInnerRef('passwordConfirmation', {
               required: 'Confirmação de senha obrigatória.',
               validate: (value: string) => {
+                if (
+                  watch('password') === undefined &&
+                  value !== user.password
+                ) {
+                  return 'Confirmação de senha incorreta.';
+                }
+
                 if (value !== watch('password')) {
                   return 'Confirmação de senha incorreta.';
                 }
@@ -119,15 +148,13 @@ const Profile: React.FC = () => {
         {!editPassword && (
           <EditPasswordButton type="button" onClick={handleEditPassword}>
             <FiEdit2 size={20} />
-            Editar Senha
+            Alterar Senha
           </EditPasswordButton>
         )}
 
         {editPassword && (
           <>
-            <Button type="submit" loading={false}>
-              Alterar Senha
-            </Button>
+            <Button type="submit">Confirmar</Button>
 
             <CancelEditPasswordButton
               type="button"

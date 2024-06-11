@@ -1,6 +1,9 @@
 import React, { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { FiMail, FiLock } from 'react-icons/fi';
+
+import { useAuth } from '../../hooks/auth';
 
 import Input from '../../components/Input';
 import Button from '../../components/Button';
@@ -21,7 +24,10 @@ interface IFormData {
 }
 
 const SignIn: React.FC = () => {
-  const { handleSubmit, register, formState } = useForm<IFormData>({
+  const navigate = useNavigate();
+  const { signIn } = useAuth();
+
+  const { handleSubmit, register, formState, setError } = useForm<IFormData>({
     mode: 'onChange',
     defaultValues: {
       email: '',
@@ -39,9 +45,19 @@ const SignIn: React.FC = () => {
 
   const handleSubmitForm: SubmitHandler<IFormData> = useCallback(
     async (data: IFormData) => {
-      console.log(data);
+      try {
+        await signIn({
+          email: data.email,
+          password: data.password,
+        });
+
+        navigate('/home');
+      } catch (error) {
+        setError('email', { message: 'E-mail ou senha inválido.' });
+        setError('password', { message: 'E-mail ou senha inválido.' });
+      }
     },
-    [],
+    [navigate, setError, signIn],
   );
 
   return (
@@ -70,12 +86,15 @@ const SignIn: React.FC = () => {
             error={formState.errors.password?.message}
             {...registerWithInnerRef('password', {
               required: 'Campo obrigatório.',
+              validate: (value: string) => {
+                if (value.length < 8) {
+                  return 'No mínimo 8 dígitos.';
+                }
+              },
             })}
           />
 
-          <Button type="submit" loading={false}>
-            Entrar
-          </Button>
+          <Button type="submit">Entrar</Button>
         </Form>
 
         <SignUpLink>

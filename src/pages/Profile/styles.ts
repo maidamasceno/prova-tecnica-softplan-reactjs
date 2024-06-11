@@ -15,6 +15,10 @@ export const Title = styled.h1`
   color: ${({ theme }) => theme.colors.primary};
 `;
 
+export const Role = styled.div`
+  margin-top: 24px;
+`;
+
 export const Form = styled.form`
   width: 100%;
   max-width: 480px;
