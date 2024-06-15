@@ -15,10 +15,10 @@ interface IAuthStateProps {
 }
 
 interface IAuthContextProps {
-  user: IUserProps;
+  loggedUser: IUserProps;
   signIn: (credentials: ISignInCredentialsProps) => Promise<void>;
   signOut: () => void;
-  updateUser: (user: IUserProps) => void;
+  updateLoggedUser: (user: IUserProps) => void;
 }
 
 interface IAuthProviderProps {
@@ -65,7 +65,7 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
     setData({} as IAuthStateProps);
   }, []);
 
-  const updateUser = useCallback(
+  const updateLoggedUser = useCallback(
     (user: IUserProps) => {
       localStorage.setItem('@App:user', JSON.stringify(user));
 
@@ -78,7 +78,7 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user: data.user, signIn, signOut, updateUser }}
+      value={{ loggedUser: data.user, signIn, signOut, updateLoggedUser }}
     >
       {children}
     </AuthContext.Provider>

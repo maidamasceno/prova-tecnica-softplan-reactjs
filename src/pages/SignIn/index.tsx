@@ -18,7 +18,7 @@ import {
   Background,
 } from './styles';
 
-interface IFormData {
+interface IFormDataProps {
   email: string;
   password: string;
 }
@@ -27,13 +27,14 @@ const SignIn: React.FC = () => {
   const navigate = useNavigate();
   const { signIn } = useAuth();
 
-  const { handleSubmit, register, formState, setError } = useForm<IFormData>({
-    mode: 'onChange',
-    defaultValues: {
-      email: '',
-      password: '',
-    },
-  });
+  const { handleSubmit, register, formState, setError } =
+    useForm<IFormDataProps>({
+      mode: 'onChange',
+      defaultValues: {
+        email: '',
+        password: '',
+      },
+    });
 
   const registerWithInnerRef = useCallback(
     (...args: Parameters<typeof register>) => {
@@ -43,8 +44,8 @@ const SignIn: React.FC = () => {
     [register],
   );
 
-  const handleSubmitForm: SubmitHandler<IFormData> = useCallback(
-    async (data: IFormData) => {
+  const handleSubmitForm: SubmitHandler<IFormDataProps> = useCallback(
+    async (data: IFormDataProps) => {
       try {
         await signIn({
           email: data.email,

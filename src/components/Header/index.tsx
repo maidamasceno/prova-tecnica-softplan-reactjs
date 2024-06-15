@@ -17,7 +17,7 @@ interface IHeaderProps {
 }
 
 const Header: React.FC<IHeaderProps> = ({ secondary }) => {
-  const { signOut, user } = useAuth();
+  const { signOut, loggedUser } = useAuth();
 
   return (
     <Container>
@@ -25,7 +25,7 @@ const Header: React.FC<IHeaderProps> = ({ secondary }) => {
         {!secondary ? (
           <Profile>
             <span>Bem-vindo,</span>
-            <LinkStyled to="/profile">{user.name}</LinkStyled>
+            <LinkStyled to="/profile">{loggedUser.name}</LinkStyled>
           </Profile>
         ) : (
           <Back to="/home">

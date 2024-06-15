@@ -15,16 +15,16 @@ import Profile from '../pages/Profile';
 import NotFound from '../pages/NotFound';
 
 const AppRoutes: React.FC = () => {
-  const { user } = useAuth();
+  const { loggedUser } = useAuth();
 
   return (
     <Routes>
-      <Route element={<RoutesPublic isSignin={!!user} />}>
+      <Route element={<RoutesPublic isSignin={!!loggedUser} />}>
         <Route path="/" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
       </Route>
 
-      <Route element={<RoutesPrivate isSignin={!!user} />}>
+      <Route element={<RoutesPrivate isSignin={!!loggedUser} />}>
         <Route path="/home" element={<Home />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
