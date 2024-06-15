@@ -1,9 +1,8 @@
-/* eslint-disable @typescript-eslint/consistent-type-assertions */
 import React, { createContext, useCallback, useContext, useState } from 'react';
 
 import { type IUserProps } from '../common/interfaces/user';
 
-import api from '../services/api';
+import { createSignIn } from '../utils/createSignIn';
 
 interface ISignInCredentialsProps {
   email: string;
@@ -40,14 +39,7 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
 
   const signIn = useCallback(
     async ({ email, password }: ISignInCredentialsProps) => {
-      const response = await api.get('/users', {
-        params: {
-          email,
-          password,
-        },
-      });
-
-      const user = response.data[0];
+      const user = await createSignIn(email, password);
 
       if (user) {
         localStorage.setItem('@App:user', JSON.stringify(user));
