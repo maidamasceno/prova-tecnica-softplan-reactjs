@@ -9,15 +9,17 @@ interface ISignInCredentialsProps {
   password: string;
 }
 
+type IUserWithPassword = Omit<IUserProps, 'password'>;
+
 interface IAuthStateProps {
-  user: IUserProps;
+  user: IUserWithPassword;
 }
 
 interface IAuthContextProps {
-  loggedUser: IUserProps;
+  loggedUser: IUserWithPassword;
   signIn: (credentials: ISignInCredentialsProps) => Promise<void>;
   signOut: () => void;
-  updateLoggedUser: (user: IUserProps) => void;
+  updateLoggedUser: (user: IUserWithPassword) => void;
 }
 
 interface IAuthProviderProps {
@@ -39,7 +41,10 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
 
   const signIn = useCallback(
     async ({ email, password }: ISignInCredentialsProps) => {
-      const user = await createSignIn(email, password);
+      const { password: userPassword, ...user } = await createSignIn(
+        email,
+        password,
+      );
 
       if (user) {
         localStorage.setItem('@App:user', JSON.stringify(user));
@@ -58,7 +63,7 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
   }, []);
 
   const updateLoggedUser = useCallback(
-    (user: IUserProps) => {
+    (user: IUserWithPassword) => {
       localStorage.setItem('@App:user', JSON.stringify(user));
 
       setData({

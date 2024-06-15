@@ -58,9 +58,12 @@ const Profile: React.FC = () => {
 
   const handleSubmitForm: SubmitHandler<IFormDataProps> = useCallback(
     async (data: IFormDataProps) => {
-      const userEdited = { ...loggedUser, password: data.password };
+      const { password, ...userEdited } = await updateUser({
+        ...loggedUser,
+        password: data.password,
+      });
 
-      updateLoggedUser(await updateUser(userEdited));
+      updateLoggedUser(userEdited);
 
       setOpenEditPassword(false);
       reset({
@@ -144,10 +147,7 @@ const Profile: React.FC = () => {
               {...registerWithInnerRef('passwordConfirmation', {
                 required: 'Confirmação da nova senha obrigatória.',
                 validate: (value: string) => {
-                  if (
-                    watch('password') === undefined &&
-                    value !== loggedUser.password
-                  ) {
+                  if (watch('password') === undefined) {
                     return 'Confirmação de senha incorreta.';
                   }
 
