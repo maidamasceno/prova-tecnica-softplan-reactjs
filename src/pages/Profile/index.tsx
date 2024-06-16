@@ -33,7 +33,7 @@ interface IFormDataProps {
 
 const Profile: React.FC = () => {
   const [openEditPassword, setOpenEditPassword] = useState(false);
-  const { loggedUser, updateLoggedUser, signOut } = useAuth();
+  const { loggedUser, signOut } = useAuth();
 
   const [openDeleteAccountModal, setOpenDeleteAccountModal] = useState(false);
 
@@ -58,12 +58,10 @@ const Profile: React.FC = () => {
 
   const handleSubmitForm: SubmitHandler<IFormDataProps> = useCallback(
     async (data: IFormDataProps) => {
-      const { password, ...userEdited } = await updateUser({
+      await updateUser({
         ...loggedUser,
         password: data.password,
       });
-
-      updateLoggedUser(userEdited);
 
       setOpenEditPassword(false);
       reset({
@@ -71,7 +69,7 @@ const Profile: React.FC = () => {
         passwordConfirmation: '',
       });
     },
-    [reset, updateLoggedUser, loggedUser],
+    [reset, loggedUser],
   );
 
   const handleOpenEditPassword = useCallback(() => {
