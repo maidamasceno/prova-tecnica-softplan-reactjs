@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useState } from 'react';
 
 import { type IUserProps } from '../common/interfaces/user';
 
-import { createSignIn } from '../utils/createSignIn';
+import { verifyCredentials } from '../utils/verifyCredentials';
 
 interface ISignInCredentialsProps {
   email: string;
@@ -41,7 +41,7 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
 
   const signIn = useCallback(
     async ({ email, password }: ISignInCredentialsProps) => {
-      const { password: userPassword, ...user } = await createSignIn(
+      const { password: userPassword, ...user } = await verifyCredentials(
         email,
         password,
       );
