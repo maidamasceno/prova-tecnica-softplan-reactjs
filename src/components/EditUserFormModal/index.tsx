@@ -22,7 +22,7 @@ import {
 interface IUserCreateModalProps {
   user: IUserProps;
   closeModal: () => void;
-  onSubmit: (oldUserEmail: string, userEdited: IUserProps) => Promise<boolean>;
+  onSubmit: (oldUserEmail: string, userEdited: IUserProps) => Promise<void>;
 }
 
 export type IEditFormDataProps = Omit<IUserProps, 'password'>;
@@ -48,18 +48,21 @@ const EditUserFormModal: React.FC<IUserCreateModalProps> = ({
 
   const handleSubmitForm: SubmitHandler<IEditFormDataProps> = useCallback(
     async (data: IEditFormDataProps) => {
-      const isOk = await onSubmit(user.email, {
-        ...data,
-        password: user.password,
-      });
-
-      if (isOk) {
+      try {
+        await onSubmit(user.email, {
+          ...data,
+          password: user.password,
+        });
         closeModal();
-      }
+      } catch (error) {
+        let message;
+        if (error instanceof Error) message = error.message;
+        else message = String(error);
 
-      setError('email', { message: 'O e-mail já existe.' });
+        setError('email', { message });
+      }
     },
-    [closeModal, user.email, user.password, onSubmit, setError],
+    [closeModal, onSubmit, setError, user.email, user.password],
   );
 
   return (

@@ -81,36 +81,34 @@ const Home: React.FC = () => {
   }, [openCreateUserModal, setOpenCreateUserModal]);
 
   const handleCreateUser = useCallback(
-    async (newUser: ICreateFormDataProps): Promise<boolean> => {
+    async (newUser: ICreateFormDataProps): Promise<void> => {
       const emailExist = await verifyEmail(newUser.email);
 
       if (emailExist) {
-        return false;
+        throw new Error('E-mail já existe.');
       }
 
       await createUser(newUser);
 
       setTotalPages(await getTotalPages(getValues('search')));
       setUsers(await getUsers(getValues('search'), currentPage));
-      return true;
     },
     [currentPage, getValues],
   );
 
   const handleEditUser = useCallback(
-    async (oldUserEmail: string, userEdited: IUserProps): Promise<boolean> => {
+    async (oldUserEmail: string, userEdited: IUserProps): Promise<void> => {
       if (oldUserEmail !== userEdited.email) {
         const emailExist = await verifyEmail(userEdited.email);
 
         if (emailExist) {
-          return false;
+          throw new Error('E-mail já existe.');
         }
       }
 
       await updateUser(userEdited);
 
       setUsers(await getUsers(getValues('search'), currentPage));
-      return true;
     },
     [currentPage, getValues],
   );

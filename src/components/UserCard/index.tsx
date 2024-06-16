@@ -20,10 +20,7 @@ import {
 
 interface IUserCardProps {
   user: IUserProps;
-  onEditUser: (
-    oldUserEmail: string,
-    userEdited: IUserProps,
-  ) => Promise<boolean>;
+  onEditUser: (oldUserEmail: string, userEdited: IUserProps) => Promise<void>;
   onRemoveUser: (userId: string) => void;
 }
 

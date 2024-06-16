@@ -21,7 +21,7 @@ import {
 
 interface IUserCreateModalProps {
   closeModal: () => void;
-  onSubmit: (newUser: ICreateFormDataProps) => Promise<boolean>;
+  onSubmit: (newUser: ICreateFormDataProps) => Promise<void>;
 }
 
 const CreateUserFormModal: React.FC<IUserCreateModalProps> = ({
@@ -49,13 +49,16 @@ const CreateUserFormModal: React.FC<IUserCreateModalProps> = ({
 
   const handleSubmitForm: SubmitHandler<ICreateFormDataProps> = useCallback(
     async (data: ICreateFormDataProps) => {
-      const isOk = await onSubmit(data);
-
-      if (isOk) {
+      try {
+        await onSubmit(data);
         closeModal();
-      }
+      } catch (error) {
+        let message;
+        if (error instanceof Error) message = error.message;
+        else message = String(error);
 
-      setError('email', { message: 'O e-mail já existe.' });
+        setError('email', { message });
+      }
     },
     [closeModal, onSubmit, setError],
   );
