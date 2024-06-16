@@ -32,9 +32,9 @@ interface IFormDataProps {
 }
 
 const Profile: React.FC = () => {
-  const [openEditPassword, setOpenEditPassword] = useState(false);
   const { loggedUser, signOut } = useAuth();
 
+  const [openEditPassword, setOpenEditPassword] = useState(false);
   const [openDeleteAccountModal, setOpenDeleteAccountModal] = useState(false);
 
   const { handleSubmit, register, formState, watch, reset } =
@@ -101,7 +101,7 @@ const Profile: React.FC = () => {
         <Title>Meu Perfil</Title>
 
         <Role>
-          <span>
+          <span data-testid="span-role">
             <strong>Role:</strong> {loggedUser.role.toUpperCase()}
           </span>
         </Role>

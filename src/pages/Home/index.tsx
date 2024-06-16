@@ -170,7 +170,7 @@ const Home: React.FC = () => {
           )}
         </Actions>
 
-        <UsersList>
+        <UsersList data-testid="user-list">
           {users.map(user => (
             <li key={user.id}>
               <UserCard

@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 
-import { type IUserProps } from '../common/interfaces/user';
+import { type IUserWithoutPasswordProps } from '../common/interfaces/userWithoutPassword';
 
 import { verifyCredentials } from '../utils/verifyCredentials';
 
@@ -9,14 +9,12 @@ interface ISignInCredentialsProps {
   password: string;
 }
 
-type IUserWithPassword = Omit<IUserProps, 'password'>;
-
 interface IAuthStateProps {
-  user: IUserWithPassword;
+  loggedUser: IUserWithoutPasswordProps;
 }
 
 interface IAuthContextProps {
-  loggedUser: IUserWithPassword;
+  loggedUser: IUserWithoutPasswordProps;
   signIn: (credentials: ISignInCredentialsProps) => Promise<void>;
   signOut: () => void;
 }
@@ -29,10 +27,10 @@ const AuthContext = createContext<IAuthContextProps>({} as IAuthContextProps);
 
 const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
   const [data, setData] = useState<IAuthStateProps>(() => {
-    const user = localStorage.getItem('@App:user');
+    const loggedUser = localStorage.getItem('@App:user');
 
-    if (user) {
-      return { user: JSON.parse(user) };
+    if (loggedUser) {
+      return { loggedUser: JSON.parse(loggedUser) };
     }
 
     return {} as IAuthStateProps;
@@ -40,14 +38,11 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
 
   const signIn = useCallback(
     async ({ email, password }: ISignInCredentialsProps) => {
-      const { password: userPassword, ...user } = await verifyCredentials(
-        email,
-        password,
-      );
+      const loggedUser = await verifyCredentials(email, password);
 
-      if (user) {
-        localStorage.setItem('@App:user', JSON.stringify(user));
-        setData({ user });
+      if (loggedUser) {
+        localStorage.setItem('@App:user', JSON.stringify(loggedUser));
+        setData({ loggedUser });
       } else {
         throw new Error();
       }
@@ -62,7 +57,9 @@ const AuthProvider: React.FC<IAuthProviderProps> = ({ children }) => {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ loggedUser: data.user, signIn, signOut }}>
+    <AuthContext.Provider
+      value={{ loggedUser: data.loggedUser, signIn, signOut }}
+    >
       {children}
     </AuthContext.Provider>
   );

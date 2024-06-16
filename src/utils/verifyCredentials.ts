@@ -1,11 +1,11 @@
 import api from '../services/api';
 
-import { type IUserProps } from '../common/interfaces/user';
+import { type IUserWithoutPasswordProps } from '../common/interfaces/userWithoutPassword';
 
 export const verifyCredentials = async (
   email: string,
   password: string,
-): Promise<IUserProps> => {
+): Promise<IUserWithoutPasswordProps> => {
   const response = await api.get('/users', {
     params: {
       email,
@@ -13,5 +13,7 @@ export const verifyCredentials = async (
     },
   });
 
-  return response.data[0];
+  const { password: userPassword, ...userWithoutPassword } = response.data[0];
+
+  return userWithoutPassword;
 };
