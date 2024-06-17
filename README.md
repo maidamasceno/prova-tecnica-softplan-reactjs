@@ -30,26 +30,26 @@ Este projeto foi desenvolvido com as seguintes tecnologias:
 
 ## ☁ API
 
--   [json-server](https://www.npmjs.com/package/json-server) (arquivo **database.json** disponível na raíz do projeto)
+-   [json-server](https://www.npmjs.com/package/json-server) (arquivo **db.json** disponível na raíz do projeto)
 
 
 ## 🤔 Como executar o projeto
 
-1. Clonar o repositorio: `git@github.com:esiammd/prueba-tecnica-softplan-reactjs.git`
+1. Clonar o repositorio: `git@github.com:esiammd/prova-tecnica-softplan-reactjs.git`
 
-2. Acessar a pasta do projeto no terminal: `cd prueba-tecnica-softplan-reactjs`
+2. Acessar a pasta do projeto no terminal: `cd prova-tecnica-softplan-reactjs`
 
 3. Instalar as dependências do projeto: `yarn`
 
 4. Executar a versão de desenvolvimento do projeto: `yarn start`
 
-5. Executar a API de teste (em outro terminal): `npx json-server database.json -p 3333 -w`
+5. Executar a API de teste (em outro terminal): `npx json-server db.json -p 3333 -w`
 
 6. Acessar a aplicação: http://localhost:3000
 
 ## 🔐 Como realizar login
 
-O arquivo **database.json** está formado por dois usuários teste. Um do tipo ADMIN e outro do tipo USER.
+O arquivo **db.json** está formado por dois usuários teste. Um do tipo ADMIN e outro do tipo USER.
 
 * Usuário do tipo ADMIN
 ```
@@ -68,7 +68,7 @@ Para realizar o login, basta acessar a rota `http://localhost:3000` e inserir os
 
 ## 🔗 Link Vercel
 
-https://prueba-tecnica-softplan-reactjs.vercel.app/
+https://prova-tecnica-softplan-reactjs.vercel.app/
 
 ## 🎬 Demo
 
