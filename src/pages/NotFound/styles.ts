@@ -18,7 +18,7 @@ export const Content = styled.div`
   justify-content: center;
 
   @media (min-width: 850px) {
-    width: 600px;
+    width: 480px;
   }
 `;
 
@@ -26,7 +26,7 @@ export const Image = styled.img`
   width: 320px;
 
   @media (min-width: 850px) {
-    width: 600px;
+    width: 480px;
   }
 `;
 
